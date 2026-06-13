@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Overlay</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+/* Fondo en video */
+.background{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(0.45);
+    z-index:-2;
+}
+
+/* Overlay anime */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top, rgba(255,105,180,.25), transparent 40%),
+    radial-gradient(circle at bottom, rgba(0,255,255,.20), transparent 40%);
+    backdrop-filter: blur(4px);
+}
+
+/* Partículas */
+.stars span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:float 6s linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+/* Texto */
+.content{
+    position:relative;
+    z-index:10;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.title{
+    font-size:4rem;
+    color:#fff;
+    text-shadow:
+    0 0 10px #ff66cc,
+    0 0 20px #ff66cc,
+    0 0 40px #ff66cc;
+    animation:pulse 2s infinite alternate;
+}
+
+.subtitle{
+    margin-top:20px;
+    font-size:1.3rem;
+    max-width:700px;
+    text-shadow:0 0 10px #00e5ff;
+}
+
+@keyframes pulse{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.05);
+    }
+}
+
+.music-btn{
+    margin-top:40px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 15px rgba(255,105,180,.5);
+    transition:.3s;
+}
+
+.music-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(0,255,255,.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- AQUÍ PONES TU VIDEO OVERLAY -->
+<video class="background" autoplay muted loop playsinline>
+    <source src="12.06.2026_22.13.19_REC.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="content">
+    <h1 class="title">人生は一度きりなのに、なぜ誰もがそれを楽しめないのだろうか？ ✨</h1>
+    <p class="subtitle">
+        "Incluso en la noche más oscura, las estrellas siguen brillando."
+    </p>
+
+    <!-- Aquí puedes poner tu música -->
+    <audio id="music" loop>
+        <source src="Doma.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" onclick="toggleMusic()">
+        🎵 Reproducir Música
+    </button>
+</div>
+
+<script>
+// Partículas
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 80; i++){
+    const star = document.createElement("span");
+
+    star.style.left = Math.random()*100 + "vw";
+    star.style.animationDuration = (Math.random()*5+4) + "s";
+    star.style.animationDelay = Math.random()*5 + "s";
+
+    stars.appendChild(star);
+}
+
+// Música
+const music = document.getElementById("music");
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+</script>
+
+</body>
+</html>
